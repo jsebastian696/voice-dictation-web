@@ -1,0 +1,84 @@
+{
+  "name": "voice-dictation-web",
+  "version": "0.1.0",
+  "description": "Add voice dictation to any input or textarea with one tag. Spoken punctuation (\"punto\", \"comma\", \"nova linha\"), smart capitalization, inserts at the caret. Web Speech API, no server, no dependencies.",
+  "keywords": [
+    "speech-recognition",
+    "dictation",
+    "voice",
+    "speech-to-text",
+    "web-speech-api",
+    "web-component",
+    "accessibility",
+    "react",
+    "spanish",
+    "portuguese",
+    "textarea",
+    "input"
+  ],
+  "license": "MIT",
+  "author": "Juan Sebastian Nieto (https://github.com/jsebastian696)",
+  "homepage": "https://jsebastian696.github.io/voice-dictation-web/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jsebastian696/voice-dictation-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jsebastian696/voice-dictation-web/issues"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js",
+    "./dist/element.cjs",
+    "./dist/voice-dictation.global.js"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "unpkg": "./dist/voice-dictation.global.js",
+  "jsdelivr": "./dist/voice-dictation.global.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./element": {
+      "import": "./dist/element.js",
+      "require": "./dist/element.cjs"
+    },
+    "./react": {
+      "import": "./dist/react.js",
+      "require": "./dist/react.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "npm run build && node -e \"require('fs').cpSync('dist/voice-dictation.global.js','demo/voice-dictation.global.js')\" && npx --yes http-server demo -p 5174 -c-1",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
