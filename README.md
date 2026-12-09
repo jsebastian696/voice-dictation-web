@@ -7,7 +7,7 @@
 Add **voice dictation** to any `<input>`, `<textarea>` or `contenteditable` with one tag.
 Say *"comma"*, *"period"*, *"new line"* — or *"coma"*, *"punto"*, *"nueva línea"* in Spanish, *"vírgula"*, *"ponto"* in Portuguese — and the punctuation is written for you. Sentences are capitalized, text goes where the caret is.
 
-**[▶ Live demo](https://jsebastian696.github.io/voice-dictation-web/?lang=en)** · [Leer en español](README.es.md)
+**▶ Live demo: [English](https://jsebastian696.github.io/voice-dictation-web/?lang=en) · [Español](https://jsebastian696.github.io/voice-dictation-web/?lang=es)** · [Leer en español](README.es.md)
 
 - **One tag:** `<dictation-button for="notes">` or just `data-dictation` on your fields.
 - **Spoken punctuation** in Spanish, English and Portuguese — the browser engines don't do this for these languages.

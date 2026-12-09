@@ -7,7 +7,7 @@
 Agrega **dictado por voz** a cualquier `<input>`, `<textarea>` o `contenteditable` con una sola etiqueta.
 Di *«coma»*, *«punto»*, *«nueva línea»* — o *"comma"*, *"period"* en inglés, *«vírgula»*, *«ponto»* en portugués — y la puntuación se escribe sola. Las frases empiezan con mayúscula y el texto va donde está el cursor.
 
-**[▶ Demo en vivo](https://jsebastian696.github.io/voice-dictation-web/?lang=es)** · [English](README.md)
+**▶ Demo en vivo: [Español](https://jsebastian696.github.io/voice-dictation-web/?lang=es) · [English](https://jsebastian696.github.io/voice-dictation-web/?lang=en)** · [Read in English](README.md)
 
 - **Una etiqueta:** `<dictation-button for="notas">` o simplemente `data-dictation` en tus campos.
 - **Puntuación hablada** en español, inglés y portugués — los motores de los navegadores no lo hacen en estos idiomas.
