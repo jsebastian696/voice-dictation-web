@@ -5,7 +5,7 @@
 
 export type Language = 'es' | 'en' | 'pt';
 
-/** Map of spoken phrase → symbol. Phrases are matched case- and accent-insensitively. */
+/** Map of spoken phrase → symbol. Phrases are matched ignoring case and accents. */
 export type CommandMap = Record<string, string>;
 
 const NEW_LINE = '\n';
@@ -22,24 +22,24 @@ export const COMMANDS: Record<Language, CommandMap> = {
     coma: ',',
     'dos puntos': ':',
     'puntos suspensivos': '…',
-    'abre interrogacion': '¿',
-    'abrir interrogacion': '¿',
-    'cierra interrogacion': '?',
-    'cerrar interrogacion': '?',
-    'signo de interrogacion': '?',
-    'abre exclamacion': '¡',
-    'abrir exclamacion': '¡',
-    'cierra exclamacion': '!',
-    'cerrar exclamacion': '!',
-    'signo de exclamacion': '!',
-    'abre parentesis': '(',
-    'abrir parentesis': '(',
-    'cierra parentesis': ')',
-    'cerrar parentesis': ')',
-    'nueva linea': NEW_LINE,
-    'nuevo renglon': NEW_LINE,
-    'salto de linea': NEW_LINE,
-    'nuevo parrafo': NEW_PARAGRAPH,
+    'abre interrogación': '¿',
+    'abrir interrogación': '¿',
+    'cierra interrogación': '?',
+    'cerrar interrogación': '?',
+    'signo de interrogación': '?',
+    'abre exclamación': '¡',
+    'abrir exclamación': '¡',
+    'cierra exclamación': '!',
+    'cerrar exclamación': '!',
+    'signo de exclamación': '!',
+    'abre paréntesis': '(',
+    'abrir paréntesis': '(',
+    'cierra paréntesis': ')',
+    'cerrar paréntesis': ')',
+    'nueva línea': NEW_LINE,
+    'nuevo renglón': NEW_LINE,
+    'salto de línea': NEW_LINE,
+    'nuevo párrafo': NEW_PARAGRAPH,
   },
   en: {
     'full stop': '.',
@@ -57,18 +57,18 @@ export const COMMANDS: Record<Language, CommandMap> = {
     'new paragraph': NEW_PARAGRAPH,
   },
   pt: {
-    'ponto e virgula': ';',
+    'ponto e vírgula': ';',
     'ponto final': '.',
-    'ponto de interrogacao': '?',
-    'ponto de exclamacao': '!',
+    'ponto de interrogação': '?',
+    'ponto de exclamação': '!',
     ponto: '.',
-    virgula: ',',
+    vírgula: ',',
     'dois pontos': ':',
-    reticencias: '…',
-    'abre parenteses': '(',
-    'fecha parenteses': ')',
+    reticências: '…',
+    'abre parênteses': '(',
+    'fecha parênteses': ')',
     'nova linha': NEW_LINE,
-    'novo paragrafo': NEW_PARAGRAPH,
+    'novo parágrafo': NEW_PARAGRAPH,
   },
 };
 

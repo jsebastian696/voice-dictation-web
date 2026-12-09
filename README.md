@@ -7,7 +7,7 @@
 Add **voice dictation** to any `<input>`, `<textarea>` or `contenteditable` with one tag.
 Say *"comma"*, *"period"*, *"new line"* — or *"coma"*, *"punto"*, *"nueva línea"* in Spanish, *"vírgula"*, *"ponto"* in Portuguese — and the punctuation is written for you. Sentences are capitalized, text goes where the caret is.
 
-**[▶ Live demo](https://jsebastian696.github.io/voice-dictation-web/)** · [Español](#español)
+**[▶ Live demo](https://jsebastian696.github.io/voice-dictation-web/?lang=en)** · [Leer en español](README.es.md)
 
 - **One tag:** `<dictation-button for="notes">` or just `data-dictation` on your fields.
 - **Spoken punctuation** in Spanish, English and Portuguese — the browser engines don't do this for these languages.
@@ -124,18 +124,3 @@ Some browsers (Chrome notably) send the audio to the vendor's speech service, so
 
 [MIT](LICENSE) © Juan Sebastian Nieto
 
----
-
-## Español
-
-Agrega **dictado por voz** a cualquier campo con una etiqueta. Di «coma», «punto», «nueva línea», «abre interrogación»… y la puntuación se escribe sola; las mayúsculas también.
-
-```html
-<script src="https://cdn.jsdelivr.net/npm/voice-dictation-web/dist/voice-dictation.global.js"></script>
-
-<textarea data-dictation="es-CO"></textarea>
-```
-
-- Inserta el texto donde está el cursor y avisa al formulario (React, Vue, Angular).
-- Funciona en Chrome, Edge y Safari. Firefox no tiene dictado.
-- En textos clínicos, «coma» también es una palabra médica: si la dictan como palabra, apaga la puntuación hablada con `punctuation="off"`.

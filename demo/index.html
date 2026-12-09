@@ -1,16 +1,20 @@
 <!doctype html>
-<html lang="es-CO">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>voice-dictation-web · demo</title>
-  <meta name="description" content="Dictado por voz para cualquier campo de texto, con puntuación hablada. Una sola etiqueta.">
+  <meta name="description" content="Voice dictation for any text field, with spoken punctuation. One tag. · Dictado por voz para cualquier campo de texto, con puntuación hablada.">
   <style>
     :root{--fg:#14161a;--muted:#5d6470;--line:#e3e6ea;--bg:#fafbfc;--card:#fff;--accent:#e5484d}
     @media (prefers-color-scheme:dark){:root{--fg:#eef0f3;--muted:#9aa3ae;--line:#2a2f36;--bg:#0f1115;--card:#171a20}}
     *{box-sizing:border-box}
     body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--fg);background:var(--bg)}
-    main{max-width:860px;margin:0 auto;padding:48px 20px 80px}
+    main{max-width:860px;margin:0 auto;padding:40px 20px 80px}
+    .top{display:flex;justify-content:flex-end;margin-bottom:8px}
+    .langs{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+    .langs button{font:600 13px system-ui;padding:6px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+    .langs button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
     h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 8px}
     .lead{color:var(--muted);margin:0 0 28px;max-width:62ch}
     section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
@@ -31,45 +35,47 @@
 </head>
 <body>
 <main>
+  <div class="top">
+    <div class="langs" role="group" aria-label="Language / Idioma">
+      <button type="button" data-set-lang="en">EN</button><button type="button" data-set-lang="es">ES</button>
+    </div>
+  </div>
   <h1>voice-dictation-web</h1>
-  <p class="lead">
-    Agrega dictado por voz a cualquier <code>&lt;input&gt;</code> o <code>&lt;textarea&gt;</code> con una etiqueta.
-    Di «punto», «coma» o «nueva línea» y se escribe la puntuación; las mayúsculas se ponen solas.
-  </p>
+  <p class="lead" data-i18n="lead"></p>
 
   <section>
-    <h2>1 · Prueba el dictado</h2>
-    <label for="lang">Idioma</label>
+    <h2 data-i18n="s1"></h2>
+    <label for="lang" data-i18n="dictLang"></label>
     <select id="lang">
+      <option value="en-US">English (US)</option>
       <option value="es-CO">Español (Colombia)</option>
       <option value="es-ES">Español (España)</option>
-      <option value="en-US">English (US)</option>
       <option value="pt-BR">Português (Brasil)</option>
     </select>
 
-    <label for="notes">Texto largo — pulsa el micrófono y habla</label>
+    <label for="notes" data-i18n="longLabel"></label>
     <div class="field">
-      <textarea id="notes" placeholder="Ej.: «paciente refiere dolor de cabeza coma fiebre punto nueva línea niega alergias punto»"></textarea>
+      <textarea id="notes"></textarea>
       <dictation-button for="notes"></dictation-button>
     </div>
 
-    <label for="name">Campo corto (se detiene tras la primera frase)</label>
+    <label for="name" data-i18n="shortLabel"></label>
     <div class="field">
-      <input id="name" placeholder="Nombre">
+      <input id="name">
       <dictation-button for="name" single></dictation-button>
     </div>
     <p class="warn" id="support"></p>
   </section>
 
   <section>
-    <h2>2 · Comandos de puntuación</h2>
+    <h2 data-i18n="s2"></h2>
     <div class="grid" id="commands"></div>
   </section>
 
   <section>
-    <h2>3 · Sin micrófono: prueba el formateo</h2>
-    <label for="raw">Escribe lo que dirías</label>
-    <input id="raw" value="abre interrogación cómo estás cierra interrogación nueva línea todo bien coma gracias punto">
+    <h2 data-i18n="s3"></h2>
+    <label for="raw" data-i18n="rawLabel"></label>
+    <input id="raw">
     <pre id="formatted"></pre>
   </section>
 
@@ -81,32 +87,67 @@
 
 <script src="./voice-dictation.global.js"></script>
 <script>
+  const I18N = {
+    en: {
+      lead: 'Add voice dictation to any <code>&lt;input&gt;</code> or <code>&lt;textarea&gt;</code> with one tag. Say "comma", "period" or "new line" and the punctuation is written for you; capital letters too.',
+      s1: '1 · Try dictation', s2: '2 · Punctuation commands', s3: '3 · No microphone? Try the formatter',
+      dictLang: 'Dictation language', longLabel: 'Long text — press the microphone and speak', shortLabel: 'Short field (stops after the first phrase)',
+      notesPh: 'E.g. "patient reports a headache comma fever period new line no allergies period"', namePh: 'Name',
+      rawLabel: 'Type what you would say',
+      supported: 'Your browser supports dictation. Some (Chrome) transcribe in the cloud, so you need a connection.',
+      unsupported: 'Your browser does not support dictation (Firefox has none). Try Chrome, Edge or Safari; you can still try the formatter below.',
+      sample: { en: 'hello comma how are you question mark new line all good comma thanks period', es: 'abre interrogación cómo estás cierra interrogación nueva línea todo bien coma gracias punto', pt: 'olá vírgula tudo bem ponto de interrogação nova linha tudo certo vírgula obrigado ponto' },
+      defaultDict: 'en-US',
+    },
+    es: {
+      lead: 'Agrega dictado por voz a cualquier <code>&lt;input&gt;</code> o <code>&lt;textarea&gt;</code> con una etiqueta. Di «punto», «coma» o «nueva línea» y se escribe la puntuación; las mayúsculas se ponen solas.',
+      s1: '1 · Prueba el dictado', s2: '2 · Comandos de puntuación', s3: '3 · Sin micrófono: prueba el formateo',
+      dictLang: 'Idioma del dictado', longLabel: 'Texto largo — pulsa el micrófono y habla', shortLabel: 'Campo corto (se detiene tras la primera frase)',
+      notesPh: 'Ej.: «paciente refiere dolor de cabeza coma fiebre punto nueva línea niega alergias punto»', namePh: 'Nombre',
+      rawLabel: 'Escribe lo que dirías',
+      supported: 'Tu navegador soporta dictado. Algunos (Chrome) transcriben en la nube: necesitas internet.',
+      unsupported: 'Tu navegador no soporta dictado (Firefox no lo tiene). Prueba en Chrome, Edge o Safari; abajo puedes probar el formateo.',
+      sample: { en: 'hello comma how are you question mark new line all good comma thanks period', es: 'abre interrogación cómo estás cierra interrogación nueva línea todo bien coma gracias punto', pt: 'olá vírgula tudo bem ponto de interrogação nova linha tudo certo vírgula obrigado ponto' },
+      defaultDict: 'es-CO',
+    },
+  };
+  let ui = 'en';
+  const t = (k) => I18N[ui][k];
   const { COMMANDS, formatFragment, isDictationSupported, baseLanguage } = window.VoiceDictation;
-  const lang = document.getElementById('lang');
-  const support = document.getElementById('support');
-  support.textContent = isDictationSupported()
-    ? 'Tu navegador soporta dictado. Algunos (Chrome) transcriben en la nube: necesitas internet.'
-    : 'Tu navegador no soporta dictado (Firefox no lo tiene). Prueba en Chrome, Edge o Safari; abajo puedes probar el formateo.';
+  const dict = document.getElementById('lang');
+  const raw = document.getElementById('raw');
 
+  function setDictation(value) {
+    dict.value = value;
+    document.querySelectorAll('dictation-button').forEach((b) => b.setAttribute('lang', value));
+    raw.value = t('sample')[baseLanguage(value)] || t('sample').en;
+    renderCommands();
+    renderFormatted();
+  }
   function renderCommands() {
-    const cmds = COMMANDS[baseLanguage(lang.value)] || {};
+    const cmds = COMMANDS[baseLanguage(dict.value)] || {};
     const shown = (s) => s.replace(/\n\n/, '¶').replace(/\n/, '↵');
     document.getElementById('commands').innerHTML = Object.entries(cmds)
       .map(([k, v]) => `<div>«${k}» → <b>${shown(v)}</b></div>`).join('');
   }
   function renderFormatted() {
-    document.getElementById('formatted').textContent =
-      formatFragment(document.getElementById('raw').value, '', { lang: lang.value });
+    document.getElementById('formatted').textContent = formatFragment(raw.value, '', { lang: dict.value });
   }
-  lang.addEventListener('change', () => {
-    document.querySelectorAll('dictation-button').forEach((b) => b.setAttribute('lang', lang.value));
-    document.documentElement.lang = lang.value;
-    renderCommands();
-    renderFormatted();
-  });
-  document.getElementById('raw').addEventListener('input', renderFormatted);
-  renderCommands();
-  renderFormatted();
+  function setLang(next) {
+    ui = I18N[next] ? next : 'en';
+    document.documentElement.lang = ui;
+    document.querySelectorAll('[data-i18n]').forEach((el) => (el.innerHTML = t(el.dataset.i18n)));
+    document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === ui)));
+    document.getElementById('notes').placeholder = t('notesPh');
+    document.getElementById('name').placeholder = t('namePh');
+    document.getElementById('support').textContent = isDictationSupported() ? t('supported') : t('unsupported');
+    setDictation(t('defaultDict'));
+    localStorage.setItem('demo-lang', ui);
+  }
+  document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+  dict.addEventListener('change', () => setDictation(dict.value));
+  raw.addEventListener('input', renderFormatted);
+  setLang(new URLSearchParams(location.search).get('lang') || localStorage.getItem('demo-lang') || (navigator.language.startsWith('es') ? 'es' : 'en'));
 </script>
 </body>
 </html>
